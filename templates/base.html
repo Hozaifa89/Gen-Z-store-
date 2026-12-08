@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title or "GEN Z" }} | GEN Z</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body><header><a class="brand" href="/">GEN Z<span>.</span></a><nav><a href="/">Shop</a><a href="/admin/login">Admin</a></nav></header>
+<main>{% with messages=get_flashed_messages() %}{% if messages %}<div class="notice">{{ messages[0] }}</div>{% endif %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer>GEN Z · Everyday style, delivered to you</footer></body></html>

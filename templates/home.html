@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div><p class="eyebrow">NEW SEASON · NEW LOOK</p><h1>Wear your<br><em>own style.</em></h1><p>Fresh fits. Clean looks. Easy online shopping.</p><a class="btn" href="#collection">Explore collection</a></div><div class="hero-art">YOUR<br>STYLE<br><span>YOUR RULES</span></div></section>
+<section id="collection"><div class="section-head"><div><p class="eyebrow">CURATED FOR YOU</p><h2>Latest collection</h2></div><span>{{ products|length }} products</span></div>
+<div class="products">{% for p in products %}<article class="product">
+{% if p.image %}<img src="{{ url_for('static',filename='uploads/'+p.image) }}" alt="{{ p.name }}">{% else %}<div class="placeholder">STYLE<br>ESSENTIAL</div>{% endif %}
+<div class="product-info"><small>{{ p.category or "COLLECTION" }}</small><h3>{{ p.name }}</h3><p>{{ p.description }}</p><div class="price-row"><strong>₹{{ "%.0f"|format(p.price) }}</strong><form action="/checkout" method="get"><button class="small-btn">Buy now</button></form></div></div></article>{% else %}<p>Products will appear here soon.</p>{% endfor %}</div></section>
+<section class="trust"><div><b>01</b><span>Handpicked styles</span></div><div><b>02</b><span>Secure payment review</span></div><div><b>03</b><span>Order updates</span></div></section>
+{% endblock %}
