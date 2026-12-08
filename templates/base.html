@@ -1,5 +1,17 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ title or "GEN Z" }} | GEN Z</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
-<body><header><a class="brand" href="/">GEN Z<span>.</span></a><nav><a href="/">Shop</a><a href="/admin/login">Admin</a></nav></header>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title or store_name }} | {{ store_name }}</title>
+<meta name="description" content="Shop fresh streetwear, everyday essentials and new-season clothing at GEN-Z Store.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body>
+<header class="site-header"><a class="brand" href="/">GEN-Z<span>.</span></a><nav><a href="/">Shop</a><a href="/#collection">Collections</a><a href="/admin/login">Admin</a><a class="cart-link" href="/checkout">Bag <span id="cart-count">0</span></a></nav></header>
 <main>{% with messages=get_flashed_messages() %}{% if messages %}<div class="notice">{{ messages[0] }}</div>{% endif %}{% endwith %}{% block content %}{% endblock %}</main>
-<footer>GEN Z · Everyday style, delivered to you</footer></body></html>
+<footer><b>GEN-Z STORE</b><span>Everyday style. Your rules.</span><small>© 2026 GEN-Z Store</small></footer>
+<script>
+function readCart(){try{return JSON.parse(localStorage.getItem('genz_cart')||'[]')}catch(e){return []}}
+function updateCartCount(){const el=document.getElementById('cart-count');if(el)el.textContent=readCart().reduce((n,x)=>n+(Number(x.qty)||0),0)}
+updateCartCount();
+</script>{% block scripts %}{% endblock %}
+</body></html>

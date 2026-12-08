@@ -1,38 +1,32 @@
-# GEN Z – Clothing Store Starter
+# GEN-Z Store
 
-A Flask + SQLite starter store with:
-- Public clothing catalogue
-- Checkout with COD disabled
-- Store-admin login
-- Add/hide products and upload product photos
-- Replace the payment QR image whenever it changes
-- Customer order list and manual payment/order status review
+A Flask + SQLite clothing-store starter with product catalogue, cart, size selection, UPI QR payment review, and admin dashboard.
 
-## Run locally (Mac)
+## Run locally
 
 ```bash
-cd GEN-Z-store
-python3 -m venv venv
-source venv/bin/activate
 pip install -r requirements.txt
-export SECRET_KEY="put-a-long-random-secret-here"
-export ADMIN_PASSWORD="choose-a-strong-admin-password"
 python app.py
 ```
 
-Open http://127.0.0.1:5000
+Open `http://127.0.0.1:5000`.
 
-Admin: http://127.0.0.1:5000/admin/login  
-Default username: `admin`  
-Password: the value of `ADMIN_PASSWORD` (if not set, the starter default is `ChangeMe123!`).
+Admin login: `http://127.0.0.1:5000/admin/login`
+- Username: `admin`
+- Password: `ChangeMe123!` only if `ADMIN_PASSWORD` was not configured before the first database was created.
 
-## Before making it public
+## Render deployment
 
-1. Change the admin password and `SECRET_KEY`.
-2. Use HTTPS and a production WSGI server (for example Gunicorn); do not run Flask debug mode publicly.
-3. Add CSRF protection, rate limiting, backups, privacy/returns/shipping policies, and validate phone/address inputs.
-4. The current QR flow only collects a UPI reference and marks an order as `Payment review`. It does **not** verify money received. Check the transaction in your merchant account before changing the status to `Paid / confirmed`.
-5. For automatic verification, integrate a payment gateway checkout (such as Razorpay/ Cashfree) using its official server-side order creation and signed webhook verification. Never trust a screenshot or browser success message.
-6. Real merchant/payment accounts and legal business setup may require an adult/guardian and applicable provider eligibility. Ask a parent/guardian to handle the real payment account and compliance.
+- Build command: `pip install -r requirements.txt`
+- Start command: `gunicorn app:app`
+- Set environment variables in Render:
+  - `SECRET_KEY`: a long random secret
+  - `ADMIN_PASSWORD`: a strong admin password
 
-This is a starter project, not a production-audited store. Do not collect real customer orders until the security and payment steps above are completed.
+**Important:** The admin password is created only when the database is first initialized. If a database already exists, changing `ADMIN_PASSWORD` later does not automatically change the existing admin password.
+
+## Before accepting real orders
+
+The UPI QR flow records a customer-entered UPI reference and marks the order as `Payment review`. It does not verify that money arrived. Check the transaction in your UPI/merchant account before marking an order `Paid / confirmed`. A screenshot or typed UTR is not proof of payment.
+
+SQLite and uploaded images may be lost when a Render instance is recreated unless persistent storage is configured. For a real store, configure a persistent disk or managed database/object storage, backups, CSRF protection, rate limiting, privacy/returns/shipping policies, and validate customer information. For automatic payments, use an eligible payment gateway with server-side verification and signed webhooks. Real payment accounts may require adult/guardian involvement and provider eligibility.
